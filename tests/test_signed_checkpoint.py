@@ -7,6 +7,7 @@ import pytest
 from mlops_control_plane.audit_integrity import checkpoint
 from mlops_control_plane.signed_checkpoint import main, manifest, openssl, verify_manifest
 from mlops_control_plane.store import Store
+from mlops_control_plane.trustplane_benchmark import run
 
 pytestmark = pytest.mark.skipif(shutil.which("openssl") is None, reason="OpenSSL required")
 
@@ -67,3 +68,10 @@ def test_cli(example, tmp_path):
     assert main(["sign", str(database), str(output), "--key", str(private), *context]) == 0
     assert main(["verify", str(database), str(output), "--key", str(public), *context]) == 0
     assert main(["sign", str(database), str(output), "--key", str(private), *context]) == 1
+
+
+def test_synthetic_benchmark():
+    result = run([10], 1)
+    assert result["bitcoin_verified"] is False
+    outcomes = result["results"][0]["observed_outcomes"]
+    assert all(outcomes.values())
