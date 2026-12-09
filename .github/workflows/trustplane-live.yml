@@ -1,0 +1,29 @@
+name: TrustPlane live timestamp experiment
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-stamp:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'trustplane-live-stamp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e . --no-deps
+      - run: pip install opentimestamps-client==0.8.0
+      - name: Submit synthetic commitment to public calendars
+        run: python scripts/trustplane_live_stamp.py --output /tmp/trustplane-live
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trustplane-live-evidence
+          path: /tmp/trustplane-live
+          retention-days: 90
