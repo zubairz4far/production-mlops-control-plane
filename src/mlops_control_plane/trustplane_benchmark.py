@@ -7,6 +7,7 @@ import json
 import platform
 import statistics
 import tempfile
+from functools import partial
 from pathlib import Path
 from time import perf_counter
 
@@ -54,13 +55,13 @@ def run(sizes: list[int], repeats: int) -> dict[str, object]:
                 assert verify(db, original)
                 assert verify_manifest(db, signed, public, "synthetic", 1)
                 metrics = {
-                    "checkpoint_create": measure(lambda: checkpoint(db), repeats),
-                    "checkpoint_verify": measure(lambda: verify(db, original), repeats),
+                    "checkpoint_create": measure(partial(checkpoint, db), repeats),
+                    "checkpoint_verify": measure(partial(verify, db, original), repeats),
                     "signed_create": measure(
-                        lambda: manifest(db, private, "synthetic", 1), repeats
+                        partial(manifest, db, private, "synthetic", 1), repeats
                     ),
                     "signed_verify": measure(
-                        lambda: verify_manifest(db, signed, public, "synthetic", 1), repeats
+                        partial(verify_manifest, db, signed, public, "synthetic", 1), repeats
                     ),
                 }
                 with store.transaction() as connection:
