@@ -1,0 +1,28 @@
+name: TrustPlane original receipt upgrade
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+jobs:
+  upgrade-original:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'trustplane-upgrade-original'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e . --no-deps
+      - run: pip install opentimestamps-client==0.8.0
+      - run: python scripts/trustplane_upgrade.py --output /tmp/trustplane-upgrade
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trustplane-original-upgrade
+          path: /tmp/trustplane-upgrade
+          retention-days: 90
