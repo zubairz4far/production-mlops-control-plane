@@ -1,0 +1,125 @@
+{
+  "provenance": {
+    "run_id": 48235435610,
+    "job_id": 148069229858,
+    "source_commit": "11eb3ef050add18d21151deb9a2bdf3e9588bec4",
+    "workflow_status": "benchmark passed; overall workflow failed Ruff B023; fixed subsequently",
+    "source": "https://github.com/zubairz4far/production-mlops-control-plane/actions/runs/48235435610"
+  },
+  "measurement": {
+    "format": "trustplane-synthetic-benchmark-v1",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+    "repeats": 5,
+    "external_reference": "simulated independent retained bytes, not Bitcoin",
+    "bitcoin_verified": false,
+    "results": [
+      {
+        "events": 100,
+        "checkpoint_bytes": 152,
+        "signed_manifest_bytes": 478,
+        "latency": {
+          "checkpoint_create": {
+            "median_ms": 1.0379450000002066,
+            "min_ms": 1.0257619999975987,
+            "max_ms": 1.2073239999992325
+          },
+          "checkpoint_verify": {
+            "median_ms": 1.0555879999998297,
+            "min_ms": 1.0346789999999828,
+            "max_ms": 1.6927380000026915
+          },
+          "signed_create": {
+            "median_ms": 9.861331999999834,
+            "min_ms": 9.705628999995497,
+            "max_ms": 10.596888000002025
+          },
+          "signed_verify": {
+            "median_ms": 10.102567000004115,
+            "min_ms": 9.85687400000046,
+            "max_ms": 14.310252999997886
+          }
+        },
+        "observed_outcomes": {
+          "sqlite_trigger_present_after_attack": true,
+          "local_recomputed_checkpoint_accepts": true,
+          "original_checkpoint_detects": true,
+          "original_signed_manifest_detects": true,
+          "compromised_signer_reissue_accepts": true,
+          "external_original_manifest_detects_reissue": true
+        }
+      },
+      {
+        "events": 1000,
+        "checkpoint_bytes": 154,
+        "signed_manifest_bytes": 480,
+        "latency": {
+          "checkpoint_create": {
+            "median_ms": 7.869160000005593,
+            "min_ms": 7.8340740000015785,
+            "max_ms": 7.937959999999578
+          },
+          "checkpoint_verify": {
+            "median_ms": 7.886071999998023,
+            "min_ms": 7.879008999999826,
+            "max_ms": 7.967375999996307
+          },
+          "signed_create": {
+            "median_ms": 17.031054999996798,
+            "min_ms": 16.63696300000339,
+            "max_ms": 17.816785000000834
+          },
+          "signed_verify": {
+            "median_ms": 16.679813999999737,
+            "min_ms": 16.324494000002687,
+            "max_ms": 16.722283000000004
+          }
+        },
+        "observed_outcomes": {
+          "sqlite_trigger_present_after_attack": true,
+          "local_recomputed_checkpoint_accepts": true,
+          "original_checkpoint_detects": true,
+          "original_signed_manifest_detects": true,
+          "compromised_signer_reissue_accepts": true,
+          "external_original_manifest_detects_reissue": true
+        }
+      },
+      {
+        "events": 10000,
+        "checkpoint_bytes": 156,
+        "signed_manifest_bytes": 482,
+        "latency": {
+          "checkpoint_create": {
+            "median_ms": 76.21316799999533,
+            "min_ms": 75.74586400000527,
+            "max_ms": 83.37054300000091
+          },
+          "checkpoint_verify": {
+            "median_ms": 77.1742169999996,
+            "min_ms": 76.62181999999973,
+            "max_ms": 78.82727699999492
+          },
+          "signed_create": {
+            "median_ms": 86.39708199999774,
+            "min_ms": 85.85784299999943,
+            "max_ms": 87.32843199999962
+          },
+          "signed_verify": {
+            "median_ms": 86.53868500000073,
+            "min_ms": 85.90793700000177,
+            "max_ms": 87.0221959999995
+          }
+        },
+        "observed_outcomes": {
+          "sqlite_trigger_present_after_attack": true,
+          "local_recomputed_checkpoint_accepts": true,
+          "original_checkpoint_detects": true,
+          "original_signed_manifest_detects": true,
+          "compromised_signer_reissue_accepts": true,
+          "external_original_manifest_detects_reissue": true
+        }
+      }
+    ]
+  }
+}
