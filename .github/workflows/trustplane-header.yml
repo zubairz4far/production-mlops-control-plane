@@ -1,0 +1,27 @@
+name: TrustPlane Bitcoin explorer cross-check
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+jobs:
+  header-crosscheck:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'trustplane-header-check'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install opentimestamps-client==0.8.0
+      - run: python scripts/trustplane_header_check.py --output /tmp/header-check.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trustplane-header-check
+          path: /tmp/header-check.json
+          retention-days: 90
