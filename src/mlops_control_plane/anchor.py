@@ -31,7 +31,8 @@ def inspect_receipt(manifest: Path, receipt: Path) -> dict[str, object]:
         if isinstance(attestation, BitcoinBlockHeaderAttestation):
             heights.add(attestation.height)
         elif isinstance(attestation, PendingAttestation):
-            calendars.add(attestation.uri.decode("ascii"))
+            uri = attestation.uri
+            calendars.add(uri.decode("ascii") if isinstance(uri, bytes) else uri)
     if heights:
         status = "ATTESTATION_UNVERIFIED"
     elif calendars:
