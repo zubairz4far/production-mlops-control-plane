@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import re
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -124,7 +125,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         print("MATCH: signature and audit prefix valid" if result else "MISMATCH")
         return 0 if result else 1
-    except (OSError, ValueError, TypeError, subprocess.SubprocessError) as exc:
+    except (OSError, ValueError, TypeError, sqlite3.Error, subprocess.SubprocessError) as exc:
         print(f"Signed-checkpoint operation failed: {exc}", file=sys.stderr)
         return 1
 
