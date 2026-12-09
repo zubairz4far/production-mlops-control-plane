@@ -1,0 +1,35 @@
+{
+  "provenance": {
+    "run_id": 48255559302,
+    "job_id": 148136277292,
+    "source_commit": "9516cbaf7299dd4bd7e72c22a4df914b654ef1af"
+  },
+  "measurement": {
+    "format": "trustplane-explorer-crosscheck-v1",
+    "manifest_sha256": "ac31d33d6173d3e15f9fa40b5bab9df41e5289dd8c414d7d5ca99536923c1ad9",
+    "receipt_sha256": "6fa8f73ec89f7371706c9c63af0a6db73ce685f5ed56046a8c46d7904a154e7a",
+    "observed_utc": "2026-12-09T07:51:32.817839+00:00",
+    "sources": [
+      "https://blockstream.info/api",
+      "https://mempool.space/api"
+    ],
+    "status": "EXPLORER_HEADER_MATCH",
+    "independent_node_verified": false,
+    "attestations": [
+      {
+        "height": 979379,
+        "block_hash": "00000000000000000000323ba41ddea40992b00d8aebc61ed464b82182d8cd4f",
+        "header_hex": "000000227505c1eb096f1a7fd21648c5e3e2910c247ca27cd69b000000000000000000002f5b7c4378b55647e7c6419e6a72f0cc4a122b170d1b750d941b6b50dd2fb6dcb2f0186ba3f00117396866bf",
+        "attested_utc": "2026-12-09T06:09:54+00:00",
+        "merkle_path_verified": true
+      },
+      {
+        "height": 979382,
+        "block_hash": "00000000000000000000eee3cca425dbd08fd65a88f0a277720e37e30984ea1e",
+        "header_hex": "00e00020c1e95716abd3a5882966d6d7d6890cd684217076f89900000000000000000000cdb679824ad8049dfb937b33257891a113376e828b106c46c17442a182d5759d75f6186ba3f00117fe4e4c9f",
+        "attested_utc": "2026-12-09T06:34:29+00:00",
+        "merkle_path_verified": true
+      }
+    ]
+  }
+}

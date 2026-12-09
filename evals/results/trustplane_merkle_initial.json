@@ -1,0 +1,49 @@
+{
+  "provenance": {
+    "run_id": 48255682126,
+    "job_id": 148136688519,
+    "source_commit": "249de5782449523c328d2e37d76cbba7b5f25291"
+  },
+  "measurement": {
+    "format": "trustplane-merkle-benchmark-v1",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "repeats": 10,
+    "scope": "local full-history DB scan vs one prebuilt-tree inclusion proof",
+    "results": [
+      {
+        "records": 100,
+        "proof_hashes": 7,
+        "proof_json_bytes": 526,
+        "root_json_bytes": 132,
+        "full_chain_verify_median_ms": 0.6047175,
+        "tree_build_median_ms": 0.42500099999999996,
+        "proof_create_median_ms": 0.0018974999999999999,
+        "proof_verify_median_ms": 0.014572000000000002,
+        "modified_record_rejected": true
+      },
+      {
+        "records": 1000,
+        "proof_hashes": 10,
+        "proof_json_bytes": 728,
+        "root_json_bytes": 133,
+        "full_chain_verify_median_ms": 4.779771,
+        "tree_build_median_ms": 4.2796765,
+        "proof_create_median_ms": 0.0024485,
+        "proof_verify_median_ms": 0.018798500000000003,
+        "modified_record_rejected": true
+      },
+      {
+        "records": 10000,
+        "proof_hashes": 14,
+        "proof_json_bytes": 997,
+        "root_json_bytes": 134,
+        "full_chain_verify_median_ms": 47.168165,
+        "tree_build_median_ms": 44.31805,
+        "proof_create_median_ms": 0.00344,
+        "proof_verify_median_ms": 0.024928,
+        "modified_record_rejected": true
+      }
+    ]
+  }
+}
