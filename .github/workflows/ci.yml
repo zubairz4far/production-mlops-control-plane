@@ -94,3 +94,18 @@ jobs:
           name: trustplane-synthetic-benchmark
           path: /tmp/trustplane.json
           retention-days: 30
+
+  trustplane-merkle-benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e . --no-deps
+      - run: python scripts/trustplane_merkle_benchmark.py --output /tmp/merkle.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trustplane-merkle-benchmark
+          path: /tmp/merkle.json
+          retention-days: 90
