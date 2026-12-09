@@ -53,7 +53,7 @@ class MerkleTree:
             raise ValueError("invalid record count")
         leaves = [leaf(record) for record in records]
         ids = [record["id"] for record in records]
-        if any(left >= right for left, right in zip(ids, ids[1:])):
+        if any(left >= right for left, right in zip(ids, ids[1:], strict=False)):
             raise ValueError("record IDs must be strictly increasing")
         self.levels = [leaves]
         self.count = len(records)
