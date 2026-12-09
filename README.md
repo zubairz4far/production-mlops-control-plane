@@ -6,6 +6,10 @@ Auditable model promotion, lineage, canary deployment, drift policy, rollback, A
 
 > **Cross-project portfolio:** [`PORTFOLIO.md`](PORTFOLIO.md) — evaluated LLM, RAG, MLOps, predictive-maintenance, energy-grid, warehouse, and fleet systems.
 
+## TrustPlane research extension (experimental)
+
+The audit integrity extension provides offline hash-chain checkpoints, Ed25519-signed manifests and reproducible synthetic attack/latency benchmarks. See [research protocol and limitations](docs/TRUSTPLANE_RESEARCH.md) and [checkpoint verification](docs/AUDIT_INTEGRITY.md). External Bitcoin anchoring has not yet been verified.
+
 ## Status
 
 **v0.1 — evaluated deterministic control-plane lifecycle.**
